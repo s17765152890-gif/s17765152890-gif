@@ -18,9 +18,11 @@
   <img height="165" src="./profile/top-langs.svg" alt="Public repository languages" />
 </p>
 
+<img src="./profile/ocean-contributions.svg" width="100%" alt="海洋蓝立体贡献图：柱高代表当日 GitHub 可见贡献次数" />
+
 <a href="https://github.com/s17765152890-gif?tab=overview"><img src="https://streak-stats.demolab.com?user=s17765152890-gif&amp;hide_border=true&amp;background=0B263D&amp;ring=60D7C9&amp;fire=60D7C9&amp;currStreakNum=E8FAFF&amp;sideNums=E8FAFF&amp;currStreakLabel=70E1D5&amp;sideLabels=B8DCE6&amp;dates=91B8C8" alt="GitHub contribution streak" /></a>
 
-> 🌊 贡献图以本页下方 GitHub 原生记录为准；上方公开统计卡由 GitHub Actions 每小时自动刷新（GitHub 原生数据可能延迟），不读取私人仓库。
+> 🌊 贡献图以本页下方 GitHub 原生记录为准；上方统计卡与海洋蓝立体贡献图由 GitHub Actions 每小时自动刷新（GitHub 原生数据可能延迟），不读取私人仓库。立体柱高对应当天 GitHub 可见贡献次数；图为静态 SVG。
 
 ## 代表作
 
