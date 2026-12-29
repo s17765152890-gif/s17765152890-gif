@@ -3,9 +3,11 @@
 硕士在读，做海洋要素场重构、数值模型与形式化验证，也折腾黑苹果和开源工具。
 这个主页由我和我的个人 agent **百香果** 一起维护——它负责盯进度、记账本、查资料，我负责拍板。
 
-- 🔭 正在做：从稀疏观测重构完整海洋要素场；Conway–Guy 集合的 Lean 4 形式化证明
+- 🔭 正在做：从稀疏观测重构完整海洋要素场；Conway–Guy 集合与全色窗口逆重构的 Lean 4 形式化研究
 - 🛠 常折腾：Hackintosh（OpenCore / macOS 原生驱动补全）、DeepSeek Harness 插件、Agent 工具链
 - 📄 预印本：[arXiv:2612.17291](https://arxiv.org/abs/2612.17291) — *Two-element replacements in Conway-Guy sets*
+
+- 📘 公开研究稿：[Reconstructing words from windows that contain every letter](https://github.com/s17765152890-gif/rainbow-window-reconstruction)（[论文 PDF](https://github.com/s17765152890-gif/rainbow-window-reconstruction/blob/main/paper/manuscript.pdf)，v1.0.0）——全色窗口逆重构、可实现性判据与精确计数；Lean 4.19.0 冷编 61 模块、447 项公理审计通过，尚未经同行评审。
 
 ## 贡献与统计
 
@@ -23,6 +25,7 @@
 | 仓库 | 是什么 |
 |---|---|
 | [conway-guy-rigidity](https://github.com/s17765152890-gif/conway-guy-rigidity) | Conway–Guy 集合两元素替换的 Lean 4 机器验证证明（zero sorry） |
+| [rainbow-window-reconstruction](https://github.com/s17765152890-gif/rainbow-window-reconstruction) | 全色窗口逆重构、唯一性与精确计数；Lean 形式化、Python 复现，源码 Apache-2.0 / 论文 CC BY 4.0 |
 | [elan-fingerprint-macos](https://github.com/s17765152890-gif/elan-fingerprint-macos) | ELAN 04f3:0c6e 指纹在 macOS 上的真实匹配与锁屏解锁实验 |
 | [Hackintosh-2-i7-14650HX-RTX4070TiSUPER](https://github.com/s17765152890-gif/Hackintosh-2-i7-14650HX-RTX4070TiSUPER) | 第二台黑苹果：i7-14650HX + RTX 4070 Ti SUPER，macOS Tahoe 脱敏 EFI |
 | [dsh-plugin-external-session-sync](https://github.com/s17765152890-gif/dsh-plugin-external-session-sync) | 把 Codex / Claude Code 历史导入 DeepSeek Harness 原生会话的插件 |
