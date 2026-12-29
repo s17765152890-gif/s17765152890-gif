@@ -13,9 +13,14 @@
 
 ## 贡献与统计
 
-<a href="https://github.com/s17765152890-gif?tab=overview#year-link-2026"><img src="https://streak-stats.demolab.com?user=s17765152890-gif&amp;hide_border=true&amp;background=0B263D&amp;ring=60D7C9&amp;fire=60D7C9&amp;currStreakNum=E8FAFF&amp;sideNums=E8FAFF&amp;currStreakLabel=70E1D5&amp;sideLabels=B8DCE6&amp;dates=91B8C8" alt="GitHub contribution streak" /></a>
+<p>
+  <img height="165" src="./profile/stats.svg" alt="GitHub public activity statistics" />
+  <img height="165" src="./profile/top-langs.svg" alt="Public repository languages" />
+</p>
 
-> 🌊 贡献图以本页下方 GitHub 原生记录为准；公开统计不读取私人仓库。
+<a href="https://github.com/s17765152890-gif?tab=overview"><img src="https://streak-stats.demolab.com?user=s17765152890-gif&amp;hide_border=true&amp;background=0B263D&amp;ring=60D7C9&amp;fire=60D7C9&amp;currStreakNum=E8FAFF&amp;sideNums=E8FAFF&amp;currStreakLabel=70E1D5&amp;sideLabels=B8DCE6&amp;dates=91B8C8" alt="GitHub contribution streak" /></a>
+
+> 🌊 贡献图以本页下方 GitHub 原生记录为准；上方公开统计卡由 GitHub Actions 每小时自动刷新（GitHub 原生数据可能延迟），不读取私人仓库。
 
 ## 代表作
 
