@@ -86,7 +86,7 @@ def render(calendar):
     date_range = f"{start_date:%Y-%m-%d} — {end_date:%Y-%m-%d}"
     max_w = max(c[0] for c in cells)
     dx, dy, ex, ey = 14.1, 3.8, 11.0, -5.8
-    origin_x, origin_y = 36, 215
+    origin_x, origin_y = 36, 245
     def proj(w, d, h=0):
         return (origin_x+w*dx+d*ex, origin_y+w*dy+d*ey-h)
     def poly(points, fill, stroke="#0a2339", width=.6):
@@ -102,11 +102,11 @@ def render(calendar):
         ("#25b4cb","#1789a4","#126a87"),
         ("#73e6d9","#30b9b7","#1e8e9a"),
     ]
-    parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="900" height="480" viewBox="0 0 900 480" role="img" aria-labelledby="title desc">',
+    parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="900" height="510" viewBox="0 0 900 510" role="img" aria-labelledby="title desc">',
              '<title id="title">Ocean contribution landscape</title>',
              f'<desc id="desc">{total} GitHub-visible contributions; {active} active days; peak {peak}. Last twelve months. Heights scale with daily contributions.</desc>',
              '<defs><linearGradient id="ocean" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071c30"/><stop offset="1" stop-color="#0e3a4f"/></linearGradient></defs>',
-             '<rect width="900" height="480" rx="15" fill="url(#ocean)"/>',
+             '<rect width="900" height="510" rx="15" fill="url(#ocean)"/>',
              '<g font-family="system-ui,Segoe UI,Arial,sans-serif">',
              txt(30,32,"CONTRIBUTION BATHYMETRY",11,"#71dcd2",'letter-spacing="2.2" font-weight="700"'),
              txt(29,80,f"{total:,}",43,"#e9fcff",'font-weight="700"'),
@@ -137,16 +137,20 @@ def render(calendar):
         parts += [poly(high,top),'</g>']
     # Month labels along the front edge, spaced but not artificially added.
     month_seen=set()
+    last_month_w=-10
     for w,d,date,count in chronological:
         key=(date.year,date.month)
         if key not in month_seen:
             month_seen.add(key)
+            if (w == 0 and date.day > 20) or w-last_month_w < 3:
+                continue
+            last_month_w=w
             x,y=proj(w,0)
             parts.append(txt(x+1,y+22,date.strftime("%b"),10))
-    parts.append(txt(31,455,"Less",11))
+    parts.append(txt(31,490,"Less",11))
     for i,p in enumerate(palette):
-        parts.append(f'<rect x="{70+i*21}" y="443" width="16" height="12" rx="2" fill="{p[0]}"/>')
-    parts += [txt(178,455,"More",11),txt(247,455,"Height = contributions per day · Source: GitHub-visible calendar",11),"</g></svg>"]
+        parts.append(f'<rect x="{70+i*21}" y="478" width="16" height="12" rx="2" fill="{p[0]}"/>')
+    parts += [txt(178,490,"More",11),txt(247,490,"Height = contributions per day · Source: GitHub-visible calendar",11),"</g></svg>"]
     svg="\n".join(parts)+"\n"
     if len(svg.encode()) > 250_000:
         raise ValueError("Calendar exceeds profile asset size limit")
