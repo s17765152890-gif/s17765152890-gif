@@ -1,0 +1,98 @@
+name: Refresh ocean-themed profile cards
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
+  push:
+    branches: [main]
+    paths: [".github/workflows/profile-stats.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: profile-stats
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Public GitHub statistics
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          options: "username=s17765152890-gif&show_icons=true&hide_border=true&hide_rank=true&count_private=false&bg_color=0B263D&title_color=70E1D5&text_color=E8FAFF&icon_color=60D7C9"
+          path: generated/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          core_version: "2.3.1"
+          fail_on_error: "true"
+      - name: Public repository languages
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: top-langs
+          options: "username=s17765152890-gif&layout=compact&langs_count=6&hide_border=true&bg_color=0B263D&title_color=70E1D5&text_color=E8FAFF"
+          path: generated/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          core_version: "2.3.1"
+          fail_on_error: "true"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: profile-svgs
+          path: generated/*.svg
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: profile-svgs
+          path: ${{ runner.temp }}/profile-svgs
+      - name: Validate and publish only the two cards
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          import pathlib
+          import xml.etree.ElementTree as ET
+          source = pathlib.Path(os.environ["RUNNER_TEMP"]) / "profile-svgs"
+          target = pathlib.Path("profile")
+          target.mkdir(exist_ok=True)
+          for name in ("stats.svg", "top-langs.svg"):
+              p = source / name
+              if p.is_symlink() or not p.is_file() or p.stat().st_size > 250_000:
+                  raise ValueError("Invalid card")
+              data = p.read_bytes()
+              if b"<!DOCTYPE" in data.upper() or b"<!ENTITY" in data.upper():
+                  raise ValueError("Unexpected XML declaration")
+              root = ET.fromstring(data)
+              if root.tag != "{http://www.w3.org/2000/svg}svg":
+                  raise ValueError("Not an SVG")
+              for elem in root.iter():
+                  if elem.tag.rsplit("}", 1)[-1] in ("script", "foreignObject"):
+                      raise ValueError("Unexpected active content")
+                  if any(key.lower().rsplit("}",1)[-1].startswith("on") for key in elem.attrib):
+                      raise ValueError("Unexpected event handler")
+              (target / name).write_bytes(data)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- profile/stats.svg profile/top-langs.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh public profile statistics"
+          git push origin HEAD:main
