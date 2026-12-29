@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" width="900" height="250" role="img" aria-labelledby="title desc">
+<title id="title">Coastal research and formal methods</title><desc id="desc">Stylized estuary and ocean depth contours, inspired by marine observation and numerical modelling. Decorative, not measured data.</desc>
+<defs>
+  <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#061a30"/><stop offset=".58" stop-color="#0b334b"/><stop offset="1" stop-color="#125d6b"/></linearGradient>
+  <linearGradient id="shore" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0f5363"/><stop offset="1" stop-color="#0f9e9a"/></linearGradient>
+  <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#8cc6d4" stroke-opacity=".1" stroke-width="1"/></pattern>
+  <clipPath id="bounds"><rect width="900" height="250" rx="14"/></clipPath>
+</defs>
+<g clip-path="url(#bounds)">
+  <rect width="900" height="250" fill="url(#sea)"/>
+  <rect width="900" height="250" fill="url(#grid)"/>
+  <g fill="none" stroke="#4cabb4" stroke-width="1.2" opacity=".42">
+    <path d="M500-36C600 24 568 93 698 113S850 153 943 210"/>
+    <path d="M535-33C640 20 600 81 725 99S870 143 955 188"/>
+    <path d="M568-31C675 18 631 69 751 86S891 130 965 167"/>
+    <path d="M605-28C710 17 663 56 777 75S912 117 974 144"/>
+    <path d="M640-25C740 15 698 43 807 62S936 105 983 123"/>
+    <path d="M676-22C766 10 738 35 836 48S953 79 992 102"/>
+  </g>
+  <path d="M0 216C109 187 204 224 333 210S495 169 605 194S787 223 900 184V250H0Z" fill="#07384a" opacity=".75"/>
+  <path d="M0 224C111 205 218 237 333 218S490 188 605 208S790 240 900 202V250H0Z" fill="url(#shore)" opacity=".38"/>
+  <path d="M0 224C111 205 218 237 333 218S490 188 605 208S790 240 900 202" stroke="#6fe1d7" stroke-width="1.8" fill="none" opacity=".8"/>
+  <g transform="translate(747 129)" stroke="#a8f0e6" fill="none" opacity=".9"><circle r="43" stroke-opacity=".38"/><circle r="28" stroke-dasharray="2 5" stroke-opacity=".55"/><path d="M-55 0H55M0-55V55" stroke-opacity=".5"/><path d="M0-35L9 0 0 35-9 0Z" fill="#72d8d3" fill-opacity=".55" stroke-width="1"/><circle r="3" fill="#e1fff8"/><text y="-61" text-anchor="middle" font-size="10" font-family="sans-serif" stroke="none" fill="#b4e5e9">N</text></g>
+  <g font-family="system-ui,Segoe UI,Arial,sans-serif">
+    <text x="42" y="43" fill="#79dfd5" letter-spacing="3.4" font-size="12" font-weight="700">COASTAL SYSTEMS / RESEARCH LOG</text>
+    <text x="40" y="105" fill="#f0fbff" font-size="42" font-weight="700" letter-spacing="-.9">From coast to code.</text>
+    <text x="42" y="139" fill="#c2e4ec" font-size="17">Estuaries · Coastal safety · Digital twins · Lean</text>
+    <text x="42" y="173" fill="#8fbecb" letter-spacing="1.7" font-size="11">OBSERVE  /  MODEL  /  VERIFY</text>
+  </g>
+  <g fill="#7de9e1"><circle cx="631" cy="63" r="3"/><circle cx="698" cy="113" r="3"/><circle cx="827" cy="157" r="3"/></g>
+</g></svg>
